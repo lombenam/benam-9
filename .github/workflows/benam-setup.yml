@@ -230,6 +230,19 @@ jobs:
           echo "fvm-3.47.6.tar.gz: $(du -sh /tmp/fvm-3.47.6.tar.gz | cut -f1)"
           rm -rf "$FVM_CACHE_DIR/3.47.6"
 
+      - name: Install & Compress Flutter 3.41.9
+        run: |
+          export PATH="$PATH:$HOME/.pub-cache/bin"
+          fvm install 3.41.9
+          FVM_CACHE_DIR="${{ env.FVM_CACHE_DIR }}"
+          if [ ! -d "$FVM_CACHE_DIR/3.41.9" ]; then
+            FVM_PATH=$(find / -path "*/fvm/versions/3.41.9" -maxdepth 10 -type d 2>/dev/null | head -1)
+            [ -n "$FVM_PATH" ] && FVM_CACHE_DIR=$(dirname "$FVM_PATH") && echo "FVM_CACHE_DIR=$FVM_CACHE_DIR" >> $GITHUB_ENV
+          fi
+          tar -czf /tmp/fvm-3.41.9.tar.gz -C "$FVM_CACHE_DIR" 3.41.9
+          echo "fvm-3.41.9.tar.gz: $(du -sh /tmp/fvm-3.41.9.tar.gz | cut -f1)"
+          rm -rf "$FVM_CACHE_DIR/3.41.9"
+      
       - name: Summary ukuran semua asset
         run: |
           echo "=== Total asset yang akan diupload ==="
@@ -244,6 +257,7 @@ jobs:
             /tmp/fvm-3.38.0.tar.gz \
             /tmp/fvm-3.47.0.tar.gz \
             /tmp/fvm-3.47.6.tar.gz \
+            /tmp/fvm-3.41.9.tar.gz \
             2>/dev/null
           du -shc \
             /tmp/android-sdk-platforms.tar.gz \
@@ -272,7 +286,8 @@ jobs:
             /tmp/fvm-3.35.0.tar.gz \
             /tmp/fvm-3.38.0.tar.gz \
             /tmp/fvm-3.47.0.tar.gz \
-            /tmp/fvm-3.47.6.tar.gz; do
+            /tmp/fvm-3.47.6.tar.gz; \
+            /tmp/fvm-3.41.9.tar.gz do
             [ -f "$f" ] && ASSETS="$ASSETS $f"
           done
 
