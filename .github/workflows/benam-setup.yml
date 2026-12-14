@@ -286,8 +286,8 @@ jobs:
             /tmp/fvm-3.35.0.tar.gz \
             /tmp/fvm-3.38.0.tar.gz \
             /tmp/fvm-3.47.0.tar.gz \
-            /tmp/fvm-3.47.6.tar.gz; \
-            /tmp/fvm-3.41.9.tar.gz do
+            /tmp/fvm-3.47.6.tar.gz \
+            /tmp/fvm-3.41.9.tar.gz; do
             [ -f "$f" ] && ASSETS="$ASSETS $f"
           done
 
